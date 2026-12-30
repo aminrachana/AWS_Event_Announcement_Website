@@ -30,10 +30,39 @@
     <li><b>Event data storage:</b> Stores event information in a JSON file, such as events.json.</li>
   </ul>
   Whenever a new event is created, the Lambda function updates the JSON file in S3.
-  <li><b>AWS SNS</b>: Manage email subscriptions and send event notifications.[Notifications]</li>
-  <li><b>AWS Lambda</b>: Handle backend logic for creating events and managing subscriptions.[Backend Processing]</li>
-  <li><b>AWS API Gateway</b>: Provide endpoints for frontend to communicate with backend services.[API Management]</li>
-  <li><b>IAM Roles & Policies</b>: Secure access to AWS resources like S3 and SNS.[Permissions]</li>
+  
+  <li><b>AWS SNS (Simple Notification Service)</b>: </li>
+  Amazon SNS manages email notifications.
+  <ul>
+    <li>Allows users to subscribe using their email addresses.</li>
+    <li>Sends subscription confirmation emails.</li>
+    <li>Sends event announcement emails to confirmed subscribers whenever a new event is published.</li>
+  </ul>
+  
+  <li><b>AWS Lambda</b>: </li>
+  AWS Lambda handles the backend logic without requiring a dedicated server.
+  It performs operations such as:
+   <ul>
+    <li>Retrieving event data from S3.</li>
+    <li>Processing new event submissions.</li>
+    <li>Updating the JSON file in S3.</li>
+    <li>Registering email subscriptions through SNS.</li>
+    <li>Publishing new event announcements to SNS.</li>
+  </ul>
+  
+  <li><b>AWS API Gateway</b>: </li>
+  <p>API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.</p>
+  <p>It receives HTTP requests from the website and forwards them to the appropriate Lambda function.</p>
+  <p>For example, it handles requests to view events, create events, and subscribe to email notifications.</p>
+  
+  <li><b>AWS IAM (Identity and Access Management)</b>: </li>
+  IAM manages permissions and security between AWS services.
+  It ensures that Lambda functions have the required permissions to:
+   <ul>
+    <li>Read and update event JSON files in S3.</li>
+    <li>Publish messages to SNS.</li>
+    <li>Access only the AWS resources they are authorized to use.</li>
+  </ul>
 </ol>
 
 
