@@ -31,7 +31,7 @@
      <li><b>Event data storage:</b> Stores event information in a JSON file, such as events.json.</li>
    </ul>
   Whenever a new event is created, the Lambda function updates the JSON file in S3.
-  </li></n>
+  </li>
   
   <li><b>AWS SNS (Simple Notification Service)</b>: 
   Amazon SNS manages email notifications.
@@ -40,7 +40,7 @@
     <li>Sends subscription confirmation emails.</li>
     <li>Sends event announcement emails to confirmed subscribers whenever a new event is published.</li>
    </ul>
-  </li></n>
+  </li>
   
   <li><b>AWS Lambda</b>: 
   AWS Lambda handles the backend logic without requiring a dedicated server.
@@ -52,13 +52,13 @@
     <li>Registering email subscriptions through SNS.</li>
     <li>Publishing new event announcements to SNS.</li>
    </ul>
-  </li></n>
+  </li>
   
   <li><b>AWS API Gateway</b>: 
   <line>API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.</line>
   <line>It receives HTTP requests from the website and forwards them to the appropriate Lambda function.</line>
   <line>For example, it handles requests to view events, create events, and subscribe to email notifications.</line>
-  </li></n>
+  </li>
   
   <li><b>AWS IAM (Identity and Access Management)</b>: 
   IAM manages permissions and security between AWS services.
@@ -68,7 +68,7 @@
     <li>Publish messages to SNS.</li>
     <li>Access only the AWS resources they are authorized to use.</li>
    </ul>
-  </li></n>
+  </li>
 </ol>
 
 
