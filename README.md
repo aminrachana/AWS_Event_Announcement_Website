@@ -24,49 +24,51 @@
 <h3>Services used:</h3>
 <ol>
   
-  <li><b>AWS S3 (Simple Storage Service)</b>:</li>
+  <li><b>AWS S3 (Simple Storage Service)</b>:
   Amazon S3 performs two important functions in this project:
-  <ul>
-    <li><b>Website hosting:</b> Stores and hosts frontend files such as HTML, CSS, and JavaScript.</li>
-    <li><b>Event data storage:</b> Stores event information in a JSON file, such as events.json.</li>
-  </ul>
+   <ul>
+     <li><b>Website hosting:</b> Stores and hosts frontend files such as HTML, CSS, and JavaScript.</li>
+     <li><b>Event data storage:</b> Stores event information in a JSON file, such as events.json.</li>
+   </ul>
   Whenever a new event is created, the Lambda function updates the JSON file in S3.
+  </li>
   
-  <li><b>AWS SNS (Simple Notification Service)</b>: </li>
+  <li><b>AWS SNS (Simple Notification Service)</b>: 
   Amazon SNS manages email notifications.
-  
-  <ul>
+   <ul>
     <li>Allows users to subscribe using their email addresses.</li>
     <li>Sends subscription confirmation emails.</li>
     <li>Sends event announcement emails to confirmed subscribers whenever a new event is published.</li>
-  </ul>
+   </ul>
+  </li>
   
-  <li><b>AWS Lambda</b>: </li>
+  <li><b>AWS Lambda</b>: 
   AWS Lambda handles the backend logic without requiring a dedicated server.
   It performs operations such as:
-  
    <ul>
     <li>Retrieving event data from S3.</li>
     <li>Processing new event submissions.</li>
     <li>Updating the JSON file in S3.</li>
     <li>Registering email subscriptions through SNS.</li>
     <li>Publishing new event announcements to SNS.</li>
-  </ul>
+   </ul>
+  </li>
   
-  <li><b>AWS API Gateway</b>: </li>
-  API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.
-  It receives HTTP requests from the website and forwards them to the appropriate Lambda function.
-  For example, it handles requests to view events, create events, and subscribe to email notifications.
+  <li><b>AWS API Gateway</b>: 
+  <line>API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.</line>
+  <line>It receives HTTP requests from the website and forwards them to the appropriate Lambda function.</line>
+  <line>For example, it handles requests to view events, create events, and subscribe to email notifications.</line>
+  </li>
   
-  <li><b>AWS IAM (Identity and Access Management)</b>: </li>
+  <li><b>AWS IAM (Identity and Access Management)</b>: 
   IAM manages permissions and security between AWS services.
   It ensures that Lambda functions have the required permissions to:
-  
    <ul>
     <li>Read and update event JSON files in S3.</li>
     <li>Publish messages to SNS.</li>
     <li>Access only the AWS resources they are authorized to use.</li>
-  </ul>
+   </ul>
+  </li>
 </ol>
 
 
