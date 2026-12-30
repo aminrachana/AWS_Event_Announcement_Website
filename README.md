@@ -23,6 +23,7 @@
 
 <h3>Services used:</h3>
 <ol>
+  
   <li><b>AWS S3 (Simple Storage Service)</b>:</li>
   Amazon S3 performs two important functions in this project:
   <ul>
@@ -33,6 +34,7 @@
   
   <li><b>AWS SNS (Simple Notification Service)</b>: </li>
   Amazon SNS manages email notifications.
+  
   <ul>
     <li>Allows users to subscribe using their email addresses.</li>
     <li>Sends subscription confirmation emails.</li>
@@ -42,6 +44,7 @@
   <li><b>AWS Lambda</b>: </li>
   AWS Lambda handles the backend logic without requiring a dedicated server.
   It performs operations such as:
+  
    <ul>
     <li>Retrieving event data from S3.</li>
     <li>Processing new event submissions.</li>
@@ -51,13 +54,14 @@
   </ul>
   
   <li><b>AWS API Gateway</b>: </li>
-  <p>API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.</p>
-  <p>It receives HTTP requests from the website and forwards them to the appropriate Lambda function.</p>
-  <p>For example, it handles requests to view events, create events, and subscribe to email notifications.</p>
+  API Gateway acts as a communication bridge between the frontend website and backend Lambda functions.
+  It receives HTTP requests from the website and forwards them to the appropriate Lambda function.
+  For example, it handles requests to view events, create events, and subscribe to email notifications.
   
   <li><b>AWS IAM (Identity and Access Management)</b>: </li>
   IAM manages permissions and security between AWS services.
   It ensures that Lambda functions have the required permissions to:
+  
    <ul>
     <li>Read and update event JSON files in S3.</li>
     <li>Publish messages to SNS.</li>
